@@ -37,7 +37,11 @@ h3{font-size:26px;font-weight:700}
 p{margin:0 0 1em}
 a{color:inherit}
 [hidden]{display:none!important}
-.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hd{max-width:780px;margin-bottom:clamp(28px,4vw,44px)}
+.hd h2{margin:0}
+.hd p{margin:14px 0 0;color:var(--mute);font-size:17px;max-width:58ch}
+.obra>.hd,.thx>.hd{grid-column:1/-1;margin-bottom:0}
+.band{padding-block:clamp(56px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .kerb{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 36px,var(--ink) 36px 72px)}
 .lnk{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:2px solid var(--ink);font:700 15px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
@@ -56,7 +60,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);background:rgba(11,11,12,.95);border-bottom:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;top:0;z-index:30;transition:background .35s,border-color .35s;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);background:rgba(11,11,12,.95);border-bottom:1px solid var(--line)}
 .mark{font:900 26px/1 "Big Shoulders Display",sans-serif;text-decoration:none}
 .mark i{font-style:normal;color:var(--red)}
 .nav nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
@@ -70,6 +74,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .lang i{position:absolute;top:0;bottom:0;left:0;width:42px;background:var(--red);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .lang[data-on=en] i{transform:translateX(42px)}
 @media(min-width:900px) and (hover:hover){.nav{background:rgba(11,11,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+.nav.top{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.top nav a{color:rgba(255,255,255,.82)}
+.nav.top nav a:hover{color:#fff}
+.nav.top .lang{border-color:#fff}
 @media(max-width:760px){.nav nav a:not(.k){display:none}.nav{gap:16px}}
 </style>
 <header class="nav">
@@ -80,13 +88,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </header>
 
 <style>
-.hero{position:relative;height:min(calc(100svh - 65px),920px);min-height:520px;overflow:hidden;background:#151517;color:#fff}
+.hero{position:relative;height:min(100svh,1000px);min-height:560px;overflow:hidden;background:#151517;color:#fff}
 .sl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
 .sl.on{opacity:1}
 .sl img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
 .sl.on img{animation:kb 10s ease-out forwards}
 @keyframes kb{to{transform:scale(1.1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,9,.82) 0%,rgba(8,8,9,.45) 38%,rgba(8,8,9,0) 65%),linear-gradient(0deg,rgba(8,8,9,.85) 0%,rgba(8,8,9,0) 45%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,9,.6) 0%,rgba(8,8,9,0) 18%),linear-gradient(90deg,rgba(8,8,9,.82) 0%,rgba(8,8,9,.45) 38%,rgba(8,8,9,0) 65%),linear-gradient(0deg,rgba(8,8,9,.85) 0%,rgba(8,8,9,0) 45%);pointer-events:none}
 .htxt{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,64px);max-width:720px}
 .hero h1{font-size:clamp(48px,7vw,112px);max-width:9ch}
 .hero h1 .o{display:block;color:transparent;-webkit-text-stroke:2px #fff}
@@ -110,7 +118,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:899px){
   .hero{height:auto;min-height:0;display:grid;background:var(--bg)}
   .sl{position:relative;grid-area:1/1;aspect-ratio:4/3;width:100%}
-  .hero::after{display:none}
+  .hero::after{display:block;background:linear-gradient(180deg,rgba(8,8,9,.7) 0%,rgba(8,8,9,0) 22%);bottom:auto;aspect-ratio:4/3;height:auto;width:100%}
   .htxt{position:relative;grid-area:2/1;left:auto;right:auto;bottom:auto;padding:26px max(5vw,16px) 36px}
   .hero h1 .o{-webkit-text-stroke-color:var(--ink)}
   .sub{color:#d3d2cc}
@@ -172,11 +180,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <style>
 #setores{background:var(--bg2);border-block:1px solid var(--line)}
-.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:36px}
-.sh p{color:var(--mute);margin:0;max-width:38ch}
-.sx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
-.mini{position:sticky;top:90px;border:1px solid var(--line);background:var(--bg);padding:14px}
-.mini svg{display:block;width:100%;height:auto;max-height:min(52vh,420px)}
+.sx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.mini{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg);padding:14px}
+.mini svg{display:block;width:100%;flex:1;min-height:260px;max-height:min(60vh,520px)}
 .mini .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px}
 .mini .cap b{font:900 40px/1 "Big Shoulders Display",sans-serif;color:var(--red)}
 .mini .cap span{font:700 20px "Big Shoulders Display",sans-serif;text-transform:uppercase;text-align:right}
@@ -207,7 +213,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="band" id="setores">
   <div class="wrap">
-    <div class="sh"><h2 data-en="Sectors" class="rv">Setores</h2><p data-en="The road in the order you hit it from the start. Hover over a sector, or swipe on your phone, to see it on the map." class="rv">A estrada pela ordem em que a apanhas a partir das partidas. Passa por cima de um setor, ou desliza no telemóvel, para o ver no mapa.</p></div>
+    <div class="hd"><h2 data-en="Sectors" class="rv">Setores</h2><p data-en="The road in the order you hit it from the start. Hover over a sector, or swipe on your phone, to see it on the map." class="rv">A estrada pela ordem em que a apanhas a partir das partidas. Passa por cima de um setor, ou desliza no telemóvel, para o ver no mapa.</p></div>
     <div class="sx">
       <div class="mini rv" aria-hidden="true">
         <svg viewBox="800 70 820 780" id="mm">
@@ -237,8 +243,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <style>
 #terreno{position:relative}
 .tg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
-.th p{color:var(--mute);margin:0;max-width:44ch}
 .tbox{position:relative;border:1px solid var(--line);background:#070708;min-height:440px;overflow:hidden;cursor:crosshair;touch-action:pan-y}
 .tbox canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(50% 0 50% 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
 .tbox.v canvas{clip-path:inset(0 50% 0 50%)}
@@ -257,7 +261,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="band" id="terreno">
   <div class="wrap">
-    <div class="th"><h2 class="rv" data-en="The terrain">O terreno</h2><p class="rv" data-en="The detail goes where the car is. Next to the road the mesh is dense and follows the LiDAR; the further away, the bigger the triangles, until the hills become just a shape on the horizon.">O detalhe está onde o carro anda. Junto à estrada a malha é densa e segue o LiDAR; quanto mais longe, maiores os triângulos, até a serra ser só uma forma no horizonte.</p></div>
+    <div class="hd"><h2 class="rv" data-en="The terrain">O terreno</h2><p class="rv" data-en="The detail goes where the car is. Next to the road the mesh is dense and follows the LiDAR; the further away, the bigger the triangles, until the hills become just a shape on the horizon.">O detalhe está onde o carro anda. Junto à estrada a malha é densa e segue o LiDAR; quanto mais longe, maiores os triângulos, até a serra ser só uma forma no horizonte.</p></div>
     <div class="tg">
       <div class="tbox rv" id="tbox">
         <div class="tmode" role="group" aria-label="Vista"><button type="button" data-m="wire" data-en="Mesh">Malha</button><button type="button" data-m="both" class="on" data-en="Both">Ambos</button><button type="button" data-m="fill" data-en="Shaded">Sombreado</button></div>
@@ -291,7 +295,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="band" id="obra">
   <div class="wrap obra">
-    <h2 data-en="Work in progress" class="rv">Estado da obra</h2>
+    <div class="hd"><h2 data-en="Work in progress" class="rv">Estado da obra</h2><p class="rv" data-en="The map is in alpha. This is what&#x27;s already done and what comes next.">O mapa está em alpha. Isto é o que já está feito e o que vem a seguir.</p></div>
     <div class="ob rv">
       <h3 data-en="Done">Já está</h3>
       <ul>
@@ -316,10 +320,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     </div>
   </div>
 </section>
-<div class="tick red" data-dir="1" aria-hidden="true"><div class="tr"><span>Alpha<em>/</em></span><span>Open world<em>/</em></span><span>Assetto Corsa<em>/</em></span><span data-en="Made in Blender&lt;em&gt;/&lt;/em&gt;">Feito em Blender<em>/</em></span><span>LiDAR 50 cm<em>/</em></span></div></div>
 
 <style>
-#download{background:var(--bg2);border-block:1px solid var(--line)}
+#download{background:var(--bg)}
+#obra{background:var(--bg2);border-block:1px solid var(--line)}
 .dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
 .build{border:2px solid var(--ink);padding:clamp(22px,3vw,34px);background:var(--bg)}
 .build .lb{color:var(--mute);font-weight:500;font-size:15px}
@@ -353,12 +357,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </style>
 <section class="band" id="download">
   <div class="wrap">
-    <h2 class="rv" style="margin-bottom:36px" data-en="Play">Jogar</h2>
+    <div class="hd"><h2 class="rv" data-en="Play">Jogar</h2><p class="rv" data-en="Free. Download it, copy one folder and you&#x27;re in the hills.">Gratuito. Descarrega, copia uma pasta e já estás na serra.</p></div>
     <div class="dl">
       <div class="rv">
         <div class="build">
           <div class="lb" data-en="Latest build, free">Build mais recente, gratuita</div>
-          <div class="v" id="ver">v2.2</div>
+          <div class="v" id="ver">v2.3</div>
           <div class="meta" id="meta"></div>
           <a class="lnk r" id="dlbtn" href="#"><span>Descarregar</span></a>
           <small data-en="It's an alpha: there are holes, placeholder pieces and unfinished bits. Whatever you find goes in #bugs on Discord.">É uma alpha: há buracos, peças provisórias e coisas por acabar. O que encontrares vai para o #bugs no Discord.</small>
@@ -427,22 +431,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .kofi a:hover{color:var(--red)}
 .card .lk{display:flex;flex-wrap:wrap;gap:10px;padding-top:10px}
 .pct{display:flex;align-items:end;gap:18px;margin:4px 0 20px}
-.pct b{flex:none;white-space:nowrap;font:900 clamp(72px,9vw,120px)/.8 "Big Shoulders Display",sans-serif;color:var(--red)}
+.pct b{flex:none;white-space:nowrap;font:900 clamp(52px,5.5vw,76px)/.8 "Big Shoulders Display",sans-serif;color:var(--red)}
 .pct span{color:var(--mute);font-size:15px;line-height:1.4;padding-bottom:4px}
-.bar{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-bottom:22px}
-.bar i{height:14px;background:rgba(236,235,230,.14);transform-origin:bottom;transform:scaleY(.3);transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s;transition-delay:calc(var(--j)*30ms)}
-.bar.in i{transform:none}
-.bar.in i:last-child{background:var(--red)}
 @media(max-width:860px){.thx{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="creditos">
   <div class="wrap thx">
-    <h2 data-en="Thank you" class="rv">Obrigado</h2>
+    <div class="hd"><h2 data-en="Thank you" class="rv">Obrigado</h2><p class="rv" data-en="This project stands on other people&#x27;s work.">Este projeto assenta no trabalho de outros.</p></div>
     <div class="card rv">
       <span class="who">Blender Foundation</span>
       <h3 data-en="Made with Blender">Feito em Blender</h3>
       <div class="pct"><b>5%</b><span data-en="of every donation to the project goes to the Blender Development Fund">de cada doação ao projeto vai para o Blender Development Fund</span></div>
-      <div class="bar" id="bar" aria-hidden="true"></div>
       <p data-en="The whole map was modelled, textured and exported in Blender: free, open software maintained by a community and a non-profit foundation. Without it this project wouldn&#x27;t exist. So part of whatever the project receives goes back to the people who make it possible.">Todo o mapa foi modelado, texturado e exportado em Blender: software livre, gratuito e mantido por uma comunidade e uma fundação sem fins lucrativos. Sem ele este projeto não existia. Por isso, uma parte de tudo o que o projeto receber volta para quem o torna possível.</p>
       <div class="lk"><a class="lnk" href="https://fund.blender.org" target="_blank" rel="noopener">Blender Development Fund</a><a class="lnk r" id="dnbtn" href="#"><span>Ko-fi em breve</span></a></div>
       <p class="kofi" id="kofi" data-en="Want to support it already? Talk to the owner on &lt;a class=&quot;js-dc&quot; href=&quot;#discord&quot;&gt;Discord&lt;/a&gt;.">Queres apoiar já? Fala com o owner no <a class="js-dc" href="#discord">Discord</a>.</p>
@@ -458,10 +457,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <div class="kerb"></div>
 <style>
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center;padding:26px max(5vw,16px);color:var(--mute);font-size:14px}
-.foot p{margin:0}
+.foot p{margin:0;flex-basis:100%}
+.fl{display:flex;flex-wrap:wrap;gap:20px}
+.fl a{text-decoration:none;color:var(--ink)}
+.fl a:hover{color:var(--red)}
 </style>
 <footer class="foot">
   <a class="mark" href="#topo">AV<i>X</i></a>
+  <nav class="fl"><a class="js-dc" href="#discord">Discord</a><a href="#download" data-en="Download">Download</a><a href="https://fund.blender.org" target="_blank" rel="noopener">Blender Fund</a></nav>
   <p data-en="Non-profit fan project, not affiliated with Kunos Simulazioni or the Blender Foundation. Terrain data: Direção-Geral do Território.">Projeto de fãs sem fins lucrativos, sem ligação à Kunos Simulazioni nem à Blender Foundation. Dados de terreno: Direção-Geral do Território.</p>
 </footer>
 <script>
@@ -469,8 +472,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   /* ===== Edita só isto ===== */
   const CFG = {
     discord: "https://discord.gg/TRVtPkSJnD",
-    download: "https://drive.google.com/file/d/1ASaV1ajegXTLQ2CdzMFse_GghKneCF5D/view?usp=sharing",
-    versao: "v2.2",
+    download: "https://drive.google.com/file/d/1YmSQJgjSp9w0iQr9BDSPfARX77SqVbqL/view?usp=sharing",
+    versao: "v2.3",
     data: "",             // ex.: "11 dez 2026"
     tamanho: "",          // ex.: "1,8 GB"
     doacoes: ""           // link do Ko-fi (sem link aparece "Ko-fi em breve")
@@ -709,20 +712,20 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     if (e.target.id === 'tbox') tbox.classList.add('go'); else runGpu();
   }), { threshold: .25 });
   io2.observe(tbox); io2.observe($('#gpu'));
-  $('#bar').innerHTML = Array.from({ length: 20 }, (_, j) => `<i style="--j:${j}"></i>`).join('');
 
   // revelar ao fazer scroll
   $$('.rv').forEach(el => { if (!el.style.getPropertyValue('--d')) { const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv')); el.style.setProperty('--d', Math.max(0, sib.indexOf(el))); } });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .1 });
-  $$('.rv,#bar').forEach(el => io.observe(el));
+  $$('.rv').forEach(el => io.observe(el));
 
   // progresso e secção ativa
-  const prog = $('#prog'), navs = $$('.nav nav a'), secsEl = navs.map(a => document.querySelector(a.getAttribute('href')));
+  const nav = $('.nav'), prog = $('#prog'), navs = $$('.nav nav a'), secsEl = navs.map(a => document.querySelector(a.getAttribute('href')));
   let sRaf = 0;
   const onScroll = () => {
     sRaf = 0;
     const h = document.documentElement.scrollHeight - innerHeight;
     prog.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    nav.classList.toggle('top', scrollY < 40);
     let on = -1; secsEl.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) on = i; });
     navs.forEach((a, i) => a.classList.toggle('on', i === on));
   };
