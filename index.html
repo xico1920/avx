@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arrábida Virtual Experience</title>
-<meta name="claude:search" content="Página de apresentação do projeto Arrábida Virtual Experience, um mapa gratuito e sem fins lucrativos da Serra da Arrábida para Assetto Corsa. Prints do jogo em ecrã inteiro no topo, o projeto, setores da estrada com minimapa, uma malha de terreno interativa, estado da obra, download com desempenho, Discord e agradecimentos. Estética escura de corrida de montanha, em português e inglês.">
+<meta name="claude:search" content="Página de apresentação do projeto Arrábida Virtual Experience, um mapa gratuito e sem fins lucrativos da Serra da Arrábida para Assetto Corsa. Prints do jogo em ecrã inteiro no topo, o projeto, setores da estrada com minimapa, uma malha de terreno interativa, estado da obra, download com desempenho, Discord com cartão do servidor e agradecimentos. Estética escura de corrida de montanha, em português e inglês.">
 <meta name="description" content="Mapa gratuito da Serra da Arrábida para Assetto Corsa, feito por fãs. Download, setores, desempenho e Discord.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arrábida Virtual Experience">
@@ -38,7 +38,9 @@ p{margin:0 0 1em}
 a{color:inherit}
 [hidden]{display:none!important}
 .hd{max-width:780px;margin-bottom:clamp(28px,4vw,44px)}
-.hd h2{margin:0}
+.hd h2{margin:0;position:relative;padding-bottom:16px}
+.hd h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s .25s cubic-bezier(.2,.8,.2,1)}
+.hd h2.in::after,html:not(.js) .hd h2::after{transform:none}
 .hd p{margin:14px 0 0;color:var(--mute);font-size:17px;max-width:58ch}
 .obra>.hd,.thx>.hd{grid-column:1/-1;margin-bottom:0}
 .band{padding-block:clamp(56px,7vw,100px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -105,6 +107,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .hero .lnk:not(.r){border-color:#fff}
 .hero .lnk:not(.r):hover{background:#fff;color:#0b0b0c}
+.cue{position:absolute;z-index:2;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:899px){.cue{display:none}}
 .hcap{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(28px,6vh,64px);display:grid;gap:10px;justify-items:end;text-align:right;max-width:300px}
 .hcap p{margin:0;font-size:14px;color:#d8d7d1;min-height:1.5em}
 .bars{display:flex;gap:6px}
@@ -136,6 +142,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     <p class="sub" data-en="The Serra da Arrábida as a free, open-world map for Assetto Corsa. A non-profit project, made for people who know this road by heart.">A Serra da Arrábida como mapa open world gratuito para o Assetto Corsa. Um projeto sem fins lucrativos, feito para quem conhece esta estrada de cor.</p>
     <div class="links"><a class="lnk r" href="#download" data-en="Play">Jogar</a><a class="lnk" href="#discord">Discord</a></div>
   </div>
+  <a class="cue" href="#projeto" aria-label="Descer"><span></span></a>
   <div class="hcap" aria-live="polite"><p id="capt"></p><div class="bars" id="bars"></div></div>
 </section>
 <div class="kerb"></div>
@@ -178,6 +185,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   </div>
 </section>
 
+<style>
+.pband{position:relative;height:clamp(340px,64vh,660px);overflow:hidden;background:#151517}
+.pband img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,9,.85) 0%,rgba(8,8,9,.15) 55%,rgba(8,8,9,.35) 100%)}
+.pband .q{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,5vw,64px);color:#fff}
+.pband h2{font-size:clamp(52px,9vw,140px);line-height:.88}
+.pband h2 .o{display:block;color:transparent;-webkit-text-stroke:2px #fff}
+.pband p{margin:14px 0 0;max-width:40ch;color:#e2e1db}
+</style>
+<section class="pband" aria-label="Setúbal e a serra">
+  <img src="img/outao-1920.webp" srcset="img/outao-960.webp 960w, img/outao-1920.webp 1920w" sizes="100vw" width="1920" height="968" alt="Costa do Outão vista do ar, com Setúbal ao fundo" loading="lazy" decoding="async" id="pimg">
+  <div class="q"><h2 class="rv" data-en="From the river &lt;span class=&quot;o&quot;&gt;to the hills&lt;/span&gt;">Do Sado <span class="o">à serra</span></h2><p class="rv" data-en="Setúbal, Outão, Figueirinha, Portinho, Azeitão. All of it, in one map.">Setúbal, Outão, Figueirinha, Portinho, Azeitão. Tudo, num só mapa.</p></div>
+</section>
 <style>
 #setores{background:var(--bg2);border-block:1px solid var(--line)}
 .sx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:stretch}
@@ -325,13 +345,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 #download{background:var(--bg)}
 #obra{background:var(--bg2);border-block:1px solid var(--line)}
 .dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.build{border:2px solid var(--ink);padding:clamp(22px,3vw,34px);background:var(--bg)}
-.build .lb{color:var(--mute);font-weight:500;font-size:15px}
+.build{position:relative;overflow:hidden;padding:clamp(24px,3vw,36px);background:var(--red);color:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.build:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(227,23,10,.7)}
+.build::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 10px,transparent 10px 20px);border-radius:50%;pointer-events:none}
+.build .lnk.r{background:#0b0b0c;border-color:#0b0b0c}
+.build .lnk.r:hover{background:#fff;border-color:#fff;color:#0b0b0c}
+.build .meta,.build .meta b{color:#fff}
+.build .lb{color:rgba(255,255,255,.85);font-weight:500;font-size:15px}
 .build .v{font:900 clamp(64px,8vw,104px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:8px 0 14px;white-space:nowrap}
 .meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:22px;color:var(--mute);font-size:15px}
 .meta b{color:var(--ink);font-weight:500}
 .build .lnk{width:100%;justify-content:center;min-height:54px}
-.build small{display:block;margin-top:14px;color:var(--mute);font-size:14px;line-height:1.5}
+.build small{display:block;margin-top:14px;color:rgba(255,255,255,.88);font-size:14px;line-height:1.5}
 .inst h3{margin-bottom:6px}
 .inst ol{margin:0;padding:0;list-style:none;counter-reset:s}
 .inst li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);padding:13px 0;border-bottom:1px solid var(--line);color:#d3d2cc}
@@ -390,39 +415,60 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </section>
 
 <style>
-#discord{position:relative;background:var(--bg2);border-top:1px solid var(--line);overflow:hidden}
-.dc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.dc h2{margin-bottom:18px}
-.dc p{color:#d3d2cc;max-width:50ch}
-.chl{list-style:none;margin:0;padding:0;border-top:3px solid var(--red)}
-.chl li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute);transition:padding .25s}
-.chl li:hover{padding-left:10px}
-.chl b{color:var(--ink);font-weight:700;white-space:nowrap}
-.chl li:hover b{color:var(--red)}
-@media(max-width:860px){.dc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.chl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+#discord{position:relative;overflow:hidden;background:#0b0b0c;color:#fff;border:0}
+#discord .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#discord::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,8,9,.92) 0%,rgba(8,8,9,.7) 50%,rgba(8,8,9,.45) 100%)}
+.dc{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:center}
+.dc h2{display:flex;align-items:center;gap:18px;font-size:clamp(56px,8vw,120px);margin-bottom:18px}
+.logo{height:.62em;width:auto;flex:none}
+.dc p{color:#e2e1db;max-width:46ch;font-size:17px}
+.lnk.wh{background:#fff;border-color:#fff;color:#0b0b0c;min-height:56px;padding:0 26px;font-size:16px}
+.lnk.wh:hover{background:var(--red);border-color:var(--red);color:#fff}
+.srv{background:rgba(14,14,16,.9);border:1px solid rgba(255,255,255,.16);padding:18px 18px 8px}
+.srvh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ic{display:flex;align-items:center;justify-content:center;white-space:nowrap;width:52px;height:52px;border-radius:16px;background:var(--ink);color:#0b0b0c;font:900 18px "Big Shoulders Display",sans-serif;flex:none;transition:border-radius .3s}
+.srv:hover .ic{border-radius:50%}
+.ic i{font-style:normal;color:var(--red)}
+.srvh b{display:block;font-size:16px}
+.srvh span{font-size:13px;color:var(--mute)}
+.chl{list-style:none;margin:8px 0 0;padding:0}
+.chl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;align-items:baseline;padding:9px 8px;border-radius:4px;transition:background .2s}
+.chl li:hover{background:rgba(255,255,255,.06)}
+.chl li::before{content:"#";grid-row:span 2;font:700 20px/1 Archivo,sans-serif;color:var(--mute)}
+.chl b{font-weight:700;font-size:15px}
+.chl span{grid-column:2;font-size:13.5px;color:var(--mute)}
+.role{margin:8px 0 10px!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px!important;color:var(--mute)!important}
+@media(max-width:860px){.dc{grid-template-columns:minmax(0,1fr)}#discord::before{background:rgba(8,8,9,.78)}}
 </style>
 <section class="band" id="discord">
+  <img class="bgp" src="img/baia-960.webp" srcset="img/baia-960.webp 960w, img/baia-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
   <div class="wrap dc">
     <div>
-      <h2 class="rv">Discord</h2>
-      <p data-en="That&#x27;s where the build happens in the open. Alpha builds land on the server first, along with shots of what&#x27;s being worked on. Anyone can join and watch; with a role you can post, report and suggest." class="rv">A obra acompanha-se lá. As builds alpha saem primeiro no servidor, junto com prints do que está a ser feito. Qualquer pessoa pode entrar e ver; com cargo, podes escrever, reportar e sugerir.</p>
-      <a class="lnk js-dc" id="dcbtn" href="#"><span>Entrar no servidor</span></a>
+      <h2 class="rv"><img class="logo" src="img/discord.svg" alt="" onerror="this.remove()">Discord</h2>
+      <p class="rv" data-en="That&#x27;s where the build happens in the open. Alpha builds land on the server first, along with shots of what&#x27;s being worked on. Anyone can join and watch.">A obra acompanha-se lá. As builds alpha saem primeiro no servidor, junto com prints do que está a ser feito. Qualquer pessoa pode entrar e ver.</p>
+      <a class="lnk wh js-dc rv" id="dcbtn" href="#"><span>Entrar no servidor</span></a>
     </div>
-    <ul class="chl rv" style="--d:2" aria-label="Canais abertos a quem tem cargo">
-      <li><b>#bugs</b><span data-en="what&#x27;s broken, with a screenshot">o que está partido, com print</span></li>
-      <li><b>#ideas</b><span data-en="ideas for the map">sugestões para o mapa</span></li>
-      <li><b>#cars-to-add</b><span data-en="cars for the hills">carros para a serra</span></li>
-      <li><b>#player-prints</b><span data-en="your photos and videos on the map">as tuas fotos e vídeos no mapa</span></li>
-      <li><b>#geral</b><span data-en="everything else">o resto</span></li>
-    </ul>
+    <div class="srv rv" style="--d:2">
+      <div class="srvh"><span class="ic">AV<i>X</i></span><div><b>Arrábida Virtual Experience</b><span data-en="project server">servidor do projeto</span></div></div>
+      <ul class="chl" aria-label="Canais">
+        <li><b>bugs</b><span data-en="what&#x27;s broken, with a screenshot">o que está partido, com print</span></li>
+        <li><b>ideas</b><span data-en="ideas for the map">sugestões para o mapa</span></li>
+        <li><b>cars-to-add</b><span data-en="cars for the hills">carros para a serra</span></li>
+        <li><b>player-prints</b><span data-en="your photos and videos on the map">as tuas fotos e vídeos no mapa</span></li>
+        <li><b>geral</b><span data-en="everything else">o resto</span></li>
+      </ul>
+      <p class="role" data-en="Without a role you can see everything; with one you can post in these channels.">Sem cargo vês tudo; com cargo escreves nestes canais.</p>
+    </div>
   </div>
 </section>
 <style>
 .thx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
 .thx>h2{grid-column:1/-1;margin-bottom:8px;justify-self:start}
 .card{position:relative;display:flex;flex-direction:column;border:2px solid var(--ink);padding:clamp(22px,3vw,36px);overflow:hidden;transition:border-color .3s}
-.card:hover{border-color:var(--red)}
+.card{transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:var(--red);transform:translateY(-4px)}
+.chd{display:flex;align-items:center;gap:12px}
+.clogo{height:40px;width:auto}
 .card .who{color:var(--mute);font-size:15px;font-weight:500}
 .card h3{font-size:clamp(34px,4vw,48px);margin:6px 0 16px}
 .card p{color:#d3d2cc;max-width:52ch}
@@ -439,7 +485,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <div class="wrap thx">
     <div class="hd"><h2 data-en="Thank you" class="rv">Obrigado</h2><p class="rv" data-en="This project stands on other people&#x27;s work.">Este projeto assenta no trabalho de outros.</p></div>
     <div class="card rv">
-      <span class="who">Blender Foundation</span>
+      <div class="chd"><img class="clogo" src="img/blender.svg" alt="" onerror="this.remove()"><span class="who">Blender Foundation</span></div>
       <h3 data-en="Made with Blender">Feito em Blender</h3>
       <div class="pct"><b>5%</b><span data-en="of every donation to the project goes to the Blender Development Fund">de cada doação ao projeto vai para o Blender Development Fund</span></div>
       <p data-en="The whole map was modelled, textured and exported in Blender: free, open software maintained by a community and a non-profit foundation. Without it this project wouldn&#x27;t exist. So part of whatever the project receives goes back to the people who make it possible.">Todo o mapa foi modelado, texturado e exportado em Blender: software livre, gratuito e mantido por uma comunidade e uma fundação sem fins lucrativos. Sem ele este projeto não existia. Por isso, uma parte de tudo o que o projeto receber volta para quem o torna possível.</p>
@@ -447,7 +493,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <p class="kofi" id="kofi" data-en="Want to support it already? Talk to the owner on &lt;a class=&quot;js-dc&quot; href=&quot;#discord&quot;&gt;Discord&lt;/a&gt;.">Queres apoiar já? Fala com o owner no <a class="js-dc" href="#discord">Discord</a>.</p>
     </div>
     <div class="card rv" style="--d:2">
-      <span class="who">Baptiste Mollicone</span>
+      <div class="chd"><img class="clogo" src="img/roadscape.png" alt="" onerror="this.remove()"><span class="who">Baptiste Mollicone</span></div>
       <h3>Roadscape</h3>
       <p data-en="The add-on that generates road networks and fits them into the terrain, with verges, markings, rails, bridges and tunnels, and scatters vegetation without spilling onto the road. It was essential to getting the hills built. Thanks to Baptiste for creating it and keeping it developed.">O add-on que gera redes de estradas e as encaixa no terreno, com bermas, marcas, rails, pontes e túneis, e espalha vegetação sem invadir a estrada. Foi essencial para pôr a serra de pé. Obrigado ao Baptiste por o ter criado e continuar a desenvolvê-lo.</p>
       <div class="lk"><a data-en="See Roadscape" class="lnk" href="https://superhivemarket.com/products/roadscape" target="_blank" rel="noopener">Ver o Roadscape</a><a data-en="Creator page" class="lnk" href="https://superhivemarket.com/creators/baptistemollicone" target="_blank" rel="noopener">Página do criador</a></div>
@@ -719,13 +765,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   $$('.rv').forEach(el => io.observe(el));
 
   // progresso e secção ativa
-  const nav = $('.nav'), prog = $('#prog'), navs = $$('.nav nav a'), secsEl = navs.map(a => document.querySelector(a.getAttribute('href')));
+  const pb = $('.pband'), pimg = $('#pimg'), nav = $('.nav'), prog = $('#prog'), navs = $$('.nav nav a'), secsEl = navs.map(a => document.querySelector(a.getAttribute('href')));
   let sRaf = 0;
   const onScroll = () => {
     sRaf = 0;
     const h = document.documentElement.scrollHeight - innerHeight;
     prog.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
     nav.classList.toggle('top', scrollY < 40);
+    if (FINE && !RM) { const r = pb.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pimg.style.transform = `translate3d(0,${((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1)}px,0)`; }
     let on = -1; secsEl.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) on = i; });
     navs.forEach((a, i) => a.classList.toggle('on', i === on));
   };
